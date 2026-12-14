@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8e5eb">
+<title>IKIGAI Coffee Shop</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#f8e5eb;
+  --pink-dark:#e9b8c9;
+  --pink-deep:#a85f78;
+  --burgundy:#5B1715;
+  --cream:#EEE5D6;
+  --gold:#C6A34F;
+  --brown:#321714;
+  --white:#fffaf8;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  font-family:"DM Sans",sans-serif;
+  color:var(--brown);
+  background-color:var(--cream);
+  background-image:
+    linear-gradient(rgba(248,229,235,.78),rgba(238,229,214,.86)),
+    url("https://dy01b1c0vo9ne.cloudfront.net/backgrounds/newspaper/collage/collage.jpg");
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+
+html[dir="rtl"] body {
+  font-family:"Cairo",sans-serif;
+}
+
+button,a {font:inherit}
+a {text-decoration:none;color:inherit}
+button {cursor:pointer}
+img {max-width:100%}
+
+/* FLOATING DECORATION */
+
+.floating-decoration,.coffee-bean {
+  position:fixed;
+  bottom:-40px;
+  z-index:5;
+  pointer-events:none;
+  opacity:.5;
+  animation:floatUp 18s linear infinite;
+}
+
+@keyframes floatUp {
+  from {transform:translateY(0) rotate(0);opacity:0}
+  15% {opacity:.5}
+  to {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+/* NAVIGATION */
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:25px 9% 12px;
+  background:rgba(248,229,235,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(168,95,120,.3);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.nav-brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--burgundy);
+  font-family:"Playfair Display",serif;
+  font-weight:800;
+  font-size:20px;
+}
+
+.nav-brand img {
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.nav-links a {
+  color:var(--burgundy);
+  font-size:14px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.nav-links a:hover {color:var(--pink-deep)}
+
+.nav-actions {
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+
+.nav-button {
+  border:1px solid var(--pink-deep);
+  color:var(--burgundy);
+  background:transparent;
+  padding:9px 14px;
+  border-radius:30px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.nav-button:hover {
+  background:var(--pink-deep);
+  color:white;
+}
+
+/* HERO */
+
+.hero {
+  min-height:85vh;
+  padding:65px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+}
+
+.hero-content {
+  max-width:850px;
+  position:relative;
+  animation:appear 1s ease both;
+}
+
+.hero-logo {
+  width:145px;
+  height:145px;
+  border-radius:50%;
+  object-fit:cover;
+  border:5px solid var(--pink);
+  box-shadow:0 10px 35px rgba(91,23,21,.2);
+  margin-bottom:22px;
+  animation:logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-9px)}
+}
+
+.hero h1 {
+  color:var(--burgundy);
+  font-family:"Playfair Display",serif;
+  font-size:clamp(42px,8vw,82px);
+  line-height:1.12;
+  text-shadow:0 0 12px rgba(198,163,79,.45);
+}
+
+.hero p {
+  margin:20px auto 28px;
+  max-width:650px;
+  font-size:18px;
+  line-height:1.8;
+}
+
+.hero-button {
+  display:inline-block;
+  padding:14px 30px;
+  border-radius:35px;
+  background:var(--burgundy);
+  color:white;
+  font-weight:700;
+  border:2px solid var(--burgundy);
+  transition:.3s;
+  box-shadow:0 7px 20px rgba(91,23,21,.2);
+}
+
+.hero-button:hover {
+  background:var(--pink-deep);
+  border-color:var(--pink-deep);
+  transform:translateY(-4px);
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(25px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+/* SECTIONS */
+
+section {padding:75px 7%}
+
+.section-title {
+  text-align:center;
+  margin-bottom:38px;
+}
+
+.section-title span {
+  color:var(--pink-deep);
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.section-title h2 {
+  color:var(--burgundy);
+  font-family:"Playfair Display",serif;
+  font-size:clamp(32px,5vw,48px);
+  margin-top:8px;
+}
+
+.section-title h2:hover {
+  text-shadow:0 0 15px rgba(198,163,79,.5);
+}
+
+.section-title p {
+  color:#654b43;
+  margin-top:10px;
+}
+
+/* ABOUT */
+
+.about-box {
+  max-width:1050px;
+  margin:auto;
+  padding:35px;
+  background:rgba(255,250,248,.88);
+  border:1px solid rgba(168,95,120,.3);
+  border-radius:25px;
+  box-shadow:0 12px 35px rgba(50,23,20,.08);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  align-items:center;
+}
+
+.about-box img {
+  width:100%;
+  height:330px;
+  object-fit:cover;
+  border-radius:18px;
+}
+
+.about-text h3 {
+  color:var(--burgundy);
+  font-family:"Playfair Display",serif;
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.about-text p {
+  line-height:1.9;
+  color:#654b43;
+}
+
+/* MENU */
+
+.menu-section {
+  background:transparent;
+  border-top:none;
+  border-bottom:none;
+}
+
+.category-buttons {
+  max-width:1150px;
+  margin:0 auto 25px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+
+.category-button {
+  border:1px solid var(--pink-deep);
+  background:var(--white);
+  color:var(--burgundy);
+  padding:10px 18px;
+  border-radius:30px;
+  font-weight:700;
+  font-size:14px;
+  transition:.3s;
+}
+
+.category-button:hover {background:var(--pink)}
+
+.category-button.active {
+  background:var(--burgundy);
+  border-color:var(--burgundy);
+  color:#fff;
+}
+
+.category-hint {
+  text-align:center;
+  color:var(--brown);
+  margin-bottom:20px;
+}
+
+.menu-items {
+  max-width:1150px;
+  margin:0 auto 35px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:20px;
+  animation:appear .4s ease both;
+}
+
+.menu-card {
+  background:rgba(255,250,248,.96);
+  border:1px solid rgba(168,95,120,.25);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 7px 20px rgba(50,23,20,.07);
+  transition:.3s;
+  text-align:center;
+  isolation:isolate;
+}
+
+.menu-card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 14px 28px rgba(91,23,21,.13);
+  border-color:var(--pink-deep);
+}
+
+.menu-card img {
+  width:100%;
+  height:175px;
+  object-fit:cover;
+  display:block;
+  background:var(--pink);
+  transition:transform .5s ease;
+}
+
+.menu-card:hover img {transform:scale(1.04)}
+
+.menu-card-content {padding:14px}
+
+.menu-card h4 {
+  color:var(--burgundy);
+  font-size:16px;
+  margin-bottom:8px;
+}
+
+.menu-price {
+  color:var(--pink-deep);
+  font-weight:800;
+  margin-bottom:12px;
+}
+
+.add-button {
+  border:none;
+  background:var(--burgundy);
+  color:white;
+  padding:9px 18px;
+  border-radius:25px;
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.add-button:hover {
+  background:var(--pink-deep);
+  transform:scale(1.04);
+}
+
+.add-button:disabled {
+  cursor:not-allowed;
+  opacity:.5;
+}
+
+/* ADD TO CART ANIMATION */
+
+.add-button.added {
+  background:#287d4b;
+  transform:scale(1.07);
+  box-shadow:0 4px 13px rgba(40,125,75,.25);
+}
+
+#cartCount.bump {
+  display:inline-block;
+  animation:cartBump .4s ease;
+}
+
+@keyframes cartBump {
+  0%,100% {transform:scale(1)}
+  50% {transform:scale(1.6)}
+}
+
+.price-note {
+  text-align:center;
+  color:var(--brown);
+  margin:20px auto 35px;
+  font-size:14px;
+}
+
+/* CART */
+
+.cart-section {
+  max-width:900px;
+  margin:50px auto 0;
+  padding:28px;
+  background:var(--white);
+  border:1px solid var(--pink-dark);
+  border-radius:22px;
+  box-shadow:0 10px 25px rgba(50,23,20,.08);
+}
+
+.cart-section h3 {
+  color:var(--burgundy);
+  font-family:"Playfair Display",serif;
+  font-size:26px;
+  margin-bottom:20px;
+}
+
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px dashed var(--pink-dark);
+  flex-wrap:wrap;
+}
+
+.cart-item-name {
+  font-weight:700;
+  color:var(--burgundy);
+  flex:1;
+  min-width:130px;
+}
+
+.cart-controls {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.cart-controls button {
+  border:none;
+  background:var(--pink);
+  color:var(--burgundy);
+  border-radius:50%;
+  width:29px;
+  height:29px;
+  font-weight:800;
+}
+
+.cart-controls .cart-remove {
+  background:#f5dce3;
+  color:#8b263d;
+  border-radius:20px;
+  width:auto;
+  height:auto;
+  padding:6px 10px;
+  font-size:12px;
+}
+
+.cart-total {
+  text-align:right;
+  color:var(--burgundy);
+  font-size:21px;
+  font-weight:800;
+  margin:22px 0;
+  border-top:1px solid var(--pink-dark);
+  padding-top:15px;
+}
+
+html[dir="rtl"] .cart-total {text-align:left}
+
+.cart-form {
+  display:grid;
+  gap:12px;
+  margin:20px 0;
+}
+
+.cart-form input,
+.cart-form textarea {
+  width:100%;
+  padding:13px 15px;
+  border:1px solid var(--pink-dark);
+  border-radius:12px;
+  background:white;
+  color:var(--brown);
+  font:inherit;
+  outline:none;
+}
+
+.cart-form input:focus,
+.cart-form textarea:focus {
+  border-color:var(--pink-deep);
+  box-shadow:0 0 0 3px rgba(168,95,120,.12);
+}
+
+.cart-form textarea {
+  min-height:85px;
+  resize:vertical;
+}
+
+.whatsapp-button {
+  display:block;
+  width:100%;
+  background:#287d4b;
+  color:white;
+  border:none;
+  padding:14px;
+  border-radius:30px;
+  font-weight:800;
+  transition:.3s;
+}
+
+.whatsapp-button:hover {
+  background:#1d6038;
+  transform:translateY(-3px);
+}
+
+/* FLOATING WHATSAPP BUTTON */
+
+.floating-whatsapp {
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#25D366;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:30px;
+  box-shadow:0 5px 18px rgba(0,0,0,.22);
+  z-index:1000;
+  transition:transform .3s ease,box-shadow .3s ease;
+  animation:whatsappPulse 2.5s infinite;
+}
+
+.floating-whatsapp:hover {
+  transform:scale(1.1);
+  box-shadow:0 7px 22px rgba(37,211,102,.35);
+}
+
+.floating-whatsapp svg {
+  width:29px;
+  height:29px;
+}
+
+@keyframes whatsappPulse {
+  0%,100% {box-shadow:0 5px 18px rgba(0,0,0,.22)}
+  50% {box-shadow:0 5px 22px rgba(37,211,102,.55)}
+}
+
+/* GALLERY */
+
+.gallery-grid {
+  max-width:1100px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.gallery-grid img {
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  background:rgba(255,250,248,.8);
+  border-radius:20px;
+  border:5px solid rgba(255,250,248,.9);
+  box-shadow:0 8px 25px rgba(50,23,20,.1);
+  transition:.3s;
+}
+
+.gallery-grid img:last-child {
+  grid-column:1/-1;
+  justify-self:center;
+  width:50%;
+}
+
+.gallery-grid img:nth-child(1) {object-position:center 25%}
+.gallery-grid img:nth-child(2) {object-position:center 5%}
+.gallery-grid img:hover {transform:scale(1.015)}
+
+/* VISIT */
+
+.visit-box {
+  max-width:900px;
+  margin:auto;
+  background:rgba(255,250,248,.9);
+  padding:38px;
+  border-radius:25px;
+  text-align:center;
+  border:1px solid var(--pink-dark);
+}
+
+.visit-box h3 {
+  color:var(--burgundy);
+  font-family:"Playfair Display",serif;
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.visit-box p {
+  margin:12px 0;
+  line-height:1.8;
+}
+
+.visit-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+}
+
+.instagram-button {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  margin-top:12px;
+  padding:12px 26px;
+  border-radius:30px;
+  background:var(--burgundy);
+  color:#fff;
+  font-weight:700;
+  border:2px solid var(--burgundy);
+  transition:.3s;
+}
+
+.instagram-button:hover {
+  background:var(--pink-deep);
+  border-color:var(--pink-deep);
+  transform:translateY(-3px);
+}
+
+.instagram-button svg {
+  width:20px;
+  height:20px;
+}
+
+.map-wrapper {
+  margin:22px 0 6px;
+  border-radius:18px;
+  overflow:hidden;
+  border:3px solid #7b1e2b;
+  box-shadow:0 8px 22px rgba(50,23,20,.1);
+}
+
+.map-wrapper iframe {
+  width:100%;
+  height:320px;
+  border:0;
+  display:block;
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--burgundy);
+  color:var(--cream);
+  text-align:center;
+  padding:30px 15px;
+}
+
+footer p {
+  margin:7px 0;
+  font-size:14px;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity:1;
+  transform:none;
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.js-enabled .reveal {
+  opacity:0;
+  transform:translateY(25px);
+}
+
+.js-enabled .reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* STEAM */
+
+.logo-steam {
+  position:relative;
+  width:145px;
+  height:35px;
+  margin:0 auto -5px;
+  display:flex;
+  justify-content:center;
+  gap:13px;
+}
+
+.logo-steam span {
+  width:7px;
+  height:30px;
+  border-radius:50%;
+  border-left:3px solid #a85f78;
+  opacity:0;
+  animation:steamRise 2.5s ease-in-out infinite;
+}
+
+.logo-steam span:nth-child(2) {animation-delay:.5s}
+.logo-steam span:nth-child(3) {animation-delay:1s}
+
+@keyframes steamRise {
+  0% {transform:translateY(12px);opacity:0}
+  45% {opacity:.7}
+  100% {transform:translateY(-15px);opacity:0}
+}
+
+/* COFFEE LOADING SCREEN */
+
+#coffee-loader {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:#f8e5eb;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+
+#coffee-loader.hide {
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+
+.loader-cup {
+  font-size:68px;
+  animation:cupBounce 1s ease-in-out infinite;
+}
+
+#coffee-loader h2 {
+  font-family:"Playfair Display",serif;
+  color:#5B1715;
+  letter-spacing:7px;
+  margin:15px 0 7px;
+  font-size:28px;
+}
+
+#coffee-loader p {
+  color:#a85f78;
+  font-size:13px;
+}
+
+.loader-line {
+  width:130px;
+  height:3px;
+  background:#e9b8c9;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:22px;
+}
+
+.loader-line span {
+  display:block;
+  width:40%;
+  height:100%;
+  background:#5B1715;
+  animation:loadingLine 1.2s ease-in-out infinite;
+}
+
+@keyframes cupBounce {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-10px) rotate(-5deg)}
+}
+
+@keyframes loadingLine {
+  from {transform:translateX(-120%)}
+  to {transform:translateX(350%)}
+}
+
+/* MOBILE */
+
+@media(max-width:760px) {
+  nav {
+    flex-wrap:wrap;
+    padding:20px 5% 10px;
+  }
+
+  .nav-brand {font-size:17px}
+  .nav-brand img {width:40px;height:40px}
+
+  .nav-links {
+    order:3;
+    width:100%;
+    justify-content:center;
+    gap:16px;
+    flex-wrap:wrap;
+  }
+
+  .nav-links a {font-size:12px}
+  .nav-button {padding:7px 10px;font-size:12px}
+
+  .hero {
+    min-height:75vh;
+    padding:50px 8%;
+  }
+
+  .hero-logo {width:120px;height:120px}
+  .hero p {font-size:15px}
+
+  section {padding:55px 8%}
+
+  .about-box {
+    grid-template-columns:1fr;
+    padding:18px;
+  }
+
+  .about-box img {height:230px}
+
+  .menu-items {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+
+  .menu-card img {height:125px}
+  .menu-card-content {padding:10px 6px}
+  .menu-card h4 {font-size:13px}
+  .menu-price {font-size:13px}
+  .add-button {padding:8px 12px;font-size:11px}
+
+  .category-button {padding:8px 14px;font-size:13px}
+
+  .gallery-grid {gap:10px}
+  .gallery-grid img {height:220px;object-fit:contain}
+
+  .cart-section {padding:18px}
+  .map-wrapper iframe {height:250px}
+
+  .floating-decoration,.coffee-bean {display:none}
+
+  .floating-whatsapp {
+    right:15px;
+    bottom:18px;
+    width:52px;
+    height:52px;
+  }
+
+  body {
+    background-size:100% auto;
+    background-position:center top;
+    background-repeat:repeat-y;
+    background-attachment:scroll;
+  }
+
+  .page-frame {
+    background-size:100% 100%;
+  }
+}
+
+@media(max-width:380px) {
+  .menu-items {grid-template-columns:1fr 1fr}
+  .menu-card img {height:110px}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+
+  .floating-decoration,.coffee-bean {display:none!important}
+
+  .reveal,
+  .js-enabled .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* VINTAGE FLORAL FRAME */
+
+.page-frame {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:url("page-frame.png");
+  background-position:center;
+  background-size:100% 100%;
+  background-repeat:no-repeat;
+}
+
+/* KEEP WEBSITE CONTENT ABOVE THE FRAME */
+/* EXCLUDE FIXED LOADER AND WHATSAPP BUTTON */
+
+body > *:not(.page-frame):not(.floating-decoration):not(.coffee-bean):not(#coffee-loader):not(.floating-whatsapp) {
+  position:relative;
+  z-index:1;
+}
+
+/* NAVIGATION ABOVE EVERYTHING */
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+</style>
+</head>
+
+<body>
+
+<!-- COFFEE LOADING SCREEN -->
+<div id="coffee-loader">
+  <div class="loader-cup">☕</div>
+  <h2>IKIGAI</h2>
+  <p>Preparing your cozy moment...</p>
+  <div class="loader-line"><span></span></div>
+</div>
+
+<!-- VINTAGE FLORAL FRAME -->
+<div class="page-frame" aria-hidden="true"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#home" class="nav-brand">
+    <img src="ikigai-logo.png" alt="IKIGAI Logo">
+    IKIGAI Coffee
+  </a>
+
+  <div class="nav-links">
+    <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+    <a href="#about" data-en="About" data-ar="عنّا">About</a>
+    <a href="#menu" data-en="Menu" data-ar="المينيو">Menu</a>
+    <a href="#gallery" data-en="Gallery" data-ar="الصور">Gallery</a>
+    <a href="#visit" data-en="Visit Us" data-ar="زورونا">Visit Us</a>
+  </div>
+
+  <div class="nav-actions">
+    <button class="nav-button" onclick="toggleLanguage()" id="languageButton">العربية</button>
+    <button class="nav-button" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+      🛒 <span id="cartCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div style="position:relative;display:inline-block">
+      <div class="logo-steam">
+        <span></span><span></span><span></span>
+      </div>
+      <img class="hero-logo" src="ikigai-logo.png" alt="IKIGAI Coffee Shop Logo">
+    </div>
+
+    <h1>IKIGAI<br>COFFEE SHOP</h1>
+
+    <p data-en="The Only Cozy Coffee Shop for Girls in Kfarsir"
+       data-ar="المقهى الدافئ والمميّز للبنات في كفرصير">
+      The Only Cozy Coffee Shop for Girls in Kfarsir
+    </p>
+
+    <a href="#menu" class="hero-button"
+       data-en="Explore Our Menu" data-ar="اكتشفي المينيو">
+      Explore Our Menu
+    </a>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-title reveal">
+    <span data-en="OUR STORY" data-ar="قصتنا">OUR STORY</span>
+    <h2 data-en="Welcome to IKIGAI" data-ar="أهلاً وسهلاً في IKIGAI">Welcome to IKIGAI</h2>
+    <p data-en="A little place filled with warmth, coffee and beautiful moments."
+       data-ar="مكان صغير مليان دفء وقهوة ولحظات حلوة.">
+      A little place filled with warmth, coffee and beautiful moments.
+    </p>
+  </div>
+
+  <div class="about-box reveal">
+    <img src="cafe-interior.webp" alt="IKIGAI Cafe Interior">
+    <div class="about-text">
+      <h3 data-en="Your Cozy Corner" data-ar="زاويتك الدافئة">Your Cozy Corner</h3>
+      <p data-en="Welcome to IKIGAI Coffee Shop, a cozy and special place in Kfar Sir. Come enjoy your favorite drinks, relax with your friends and make beautiful memories in a warm atmosphere."
+         data-ar="أهلاً في IKIGAI Coffee Shop، مكان دافئ ومميّز في كفرصير. تعوا استمتعوا بمشروباتكم المفضّلة، واقضوا وقت حلو مع أصحابكم بأجواء مريحة ومميّزة.">
+        Welcome to IKIGAI Coffee Shop, a cozy and special place in Kfar Sir. Come enjoy your favorite drinks, relax with your friends and make beautiful memories in a warm atmosphere.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-title reveal">
+    <span data-en="MADE WITH LOVE" data-ar="صُنع بحب">MADE WITH LOVE</span>
+    <h2 data-en="Our Menu" data-ar="المينيو تبعنا">Our Menu</h2>
+    <p data-en="Find your favorite drink and enjoy every sip."
+       data-ar="اختاري مشروبك المفضّل واستمتعي بكل شفة.">
+      Find your favorite drink and enjoy every sip.
+    </p>
+  </div>
+
+  <div id="menuContainer"></div>
+
+  <p class="price-note"
+     data-en="+0.5$ for Extra cream / coffee / foam / sauce"
+     data-ar="+0.5$ للكريمة أو القهوة أو الرغوة أو الصوص الإضافي">
+    +0.5$ for Extra cream / coffee / foam / sauce
+  </p>
+
+  <!-- CART -->
+  <div class="cart-section" id="cart">
+    <h3 data-en="Your Order 🛍️" data-ar="طلبك 🛍️">Your Order 🛍️</h3>
+
+    <div id="cartItems">
+      <p data-en="Your cart is empty." data-ar="السلة فارغة حالياً.">Your cart is empty.</p>
+    </div>
+
+    <div class="cart-total">
+      <span data-en="Total: " data-ar="المجموع: ">Total: </span>
+      <span id="cartTotal">0 L.L</span>
+    </div>
+
+    <div class="cart-form">
+      <input type="text" id="customerName"
+        data-en-placeholder="Your name"
+        data-ar-placeholder="اسمك"
+        placeholder="Your name"
+        autocomplete="name">
+
+      <textarea id="orderNotes"
+        data-en-placeholder="Order notes (optional)"
+        data-ar-placeholder="ملاحظات على الطلب (اختياري)"
+        placeholder="Order notes (optional)"></textarea>
+    </div>
+
+    <button class="whatsapp-button" onclick="sendOrder()"
+      data-en="Order via WhatsApp"
+      data-ar="اطلبي عبر واتساب">
+      Order via WhatsApp
+    </button>
+
+    <p id="cartNotice" class="category-hint"
+       style="margin:12px 0 0;" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-title reveal">
+    <span data-en="OUR PLACE" data-ar="مكاننا">OUR PLACE</span>
+    <h2 data-en="A Little Look Inside" data-ar="لمحة عن المكان">A Little Look Inside</h2>
+    <p data-en="Every corner has its own story."
+       data-ar="كل زاوية إلها قصتها الخاصة.">
+      Every corner has its own story.
+    </p>
+  </div>
+
+  <div class="gallery-grid reveal">
+    <img src="cafe-corner.webp" alt="Cafe Corner" loading="lazy">
+    <img src="art-wall.jpeg" alt="Cafe Art Wall" loading="lazy">
+    <img src="book-wall.jpeg" alt="Cafe Book Wall" loading="lazy">
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="section-title reveal">
+    <span data-en="COME SAY HELLO" data-ar="زورونا">COME SAY HELLO</span>
+    <h2 data-en="Visit Us" data-ar="ناطرينكن">Visit Us</h2>
+  </div>
+
+  <div class="visit-box reveal">
+    <h3>IKIGAI Coffee Shop</h3>
+
+    <p>
+      📍
+      <strong data-en="Location:" data-ar="العنوان:">Location:</strong>
+      <span data-en="Kfar Sir, South Lebanon" data-ar="كفرصير، جنوب لبنان">
+        Kfar Sir, South Lebanon
+      </span>
+    </p>
+
+    <p>
+      🕒
+      <strong data-en="Opening Hours:" data-ar="أوقات العمل:">Opening Hours:</strong>
+      <span data-en="Every Day | 3:00 PM – 11:00 PM"
+            data-ar="يومياً | 3:00 بعد الظهر – 11:00 مساءً">
+        Every Day | 3:00 PM – 11:00 PM
+      </span>
+    </p>
+
+    <p data-en="We can't wait to welcome you!"
+       data-ar="ناطرينكن لنقضي أوقات حلوة سوا!">
+      We can't wait to welcome you!
+    </p>
+
+    <div class="visit-buttons">
+      <a class="instagram-button"
+        href="https://www.google.com/maps/place/33%C2%B019'35.6%22N+35%C2%B024'02.0%22E/@33.326556,35.400556,17z"
+        target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path>
+          <circle cx="12" cy="10" r="2.5"></circle>
+        </svg>
+        <span data-en="Get Directions" data-ar="كيف توصلوا">Get Directions</span>
+      </a>
+
+      <a class="instagram-button"
+        href="https://www.instagram.com/ikigaicoffeeshop"
+        target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+          <circle cx="12" cy="12" r="4"></circle>
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle>
+        </svg>
+        <span data-en="Follow us on Instagram"
+              data-ar="تابعونا على إنستغرام">
+          Follow us on Instagram
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>☕ IKIGAI Coffee Shop</p>
+  <p data-en="Made with love in Kfar Sir ♡"
+     data-ar="صُنع بكل حب في كفرصير ♡">
+    Made with love in Kfar Sir ♡
+  </p>
+  <p>©️ 2026 IKIGAI Coffee Shop</p>
+</footer>
+
+<!-- FLOATING WHATSAPP BUTTON -->
+<a class="floating-whatsapp"
+   href="https://wa.me/96176837535?text=Hello%20IKIGAI!"
+   target="_blank"
+   rel="noopener"
+   aria-label="Contact IKIGAI on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M20.52 3.48A11.82 11.82 0 0 0 12.08 0C5.5 0 .15 5.35.15 11.93c0 2.1.55 4.15 1.6 5.96L.05 24l6.26-1.64a11.9 11.9 0 0 0 5.76 1.47h.01c6.58 0 11.93-5.35 11.93-11.93 0-3.19-1.24-6.19-3.49-8.42ZM12.08 21.8h-.01a9.88 9.88 0 0 1-5.03-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9a9.82 9.82 0 0 1 7 2.9 9.82 9.82 0 0 1 2.9 7c0 5.46-4.45 9.9-9.91 9.9Zm5.43-7.42c-.3-.15-1.77-.87-2.05-.97-.28-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.8-1.49-1.78-1.66-2.08-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.28.3-1.05 1.02-1.05 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.09 4.49.71.31 1.27.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+  </svg>
+</a>
+
+<script>
+document.documentElement.classList.add("js-enabled");
+
+/* MENU DATA */
+
+const menu = [
+  {
+    en:"Standard", ar:"المشروبات الأساسية",
+    items:[
+      ["Espresso","إسبريسو",100000,"espresso"],
+      ["Americano","أمريكانو",250000,"americano"],
+      ["Tea","شاي",150000,"tea"]
+    ]
+  },
+  {
+    en:"Special Tea", ar:"الشاي المميّز",
+    items:[
+      ["Turkish Tea Pot","إبريق شاي تركي",900000,"turkish-tea"],
+      ["Malaysian Tea","شاي ماليزي",200000,"malaysian-tea"],
+      ["Karak Tea","شاي كرك",null,"karak-tea"]
+    ]
+  },
+  {
+    en:"Iced Tea", ar:"الشاي المثلّج",
+    items:[
+      ["Iced Tea Peach","شاي مثلّج بالخوخ",350000,"iced-peach"],
+      ["Iced Tea Passion","شاي مثلّج بالباسيفلورا",350000,"iced-passion"]
+    ]
+  },
+  {
+    en:"Smoothie", ar:"سموذي",
+    items:[
+      ["Strawberry","فراولة",400000,"smoothie-strawberry"],
+      ["Mango","مانغا",400000,"smoothie-mango"],
+      ["Tropical","تروبيكال",450000,"smoothie-tropical"],
+      ["Mixed Berries","توت مشكّل",450000,"smoothie-mixed-berries"]
+    ]
+  },
+  {
+    en:"Matcha (Hot / Iced)", ar:"ماتشا (ساخنة / باردة)",
+    items:[
+      ["Original","أوريجينال",450000,"matcha-original"],
+      ["Strawberry","فراولة",450000,"matcha-strawberry"],
+      ["Rose","ورد",450000,"matcha-rose"],
+      ["Mango","مانغا",450000,"matcha-mango"]
+    ]
+  },
+  {
+    en:"Winter Arrives", ar:"مشروبات الشتاء",
+    items:[
+      ["Hot Custard","كاسترد ساخن",null,"hot-custard"],
+      ["Hot Chocolate","شوكولاتة ساخنة",450000,"hot-chocolate"],
+      ["Hot Caramel","كراميل ساخن",450000,"hot-caramel"],
+      ["Hot Tiramisu","تيراميسو ساخن",450000,"hot-tiramisu"],
+      ["Hot Lotus","لوتس ساخن",450000,"hot-lotus"]
+    ]
+  },
+  {
+    en:"Latte (Hot / Iced)", ar:"لاتيه (ساخن / بارد)",
+    items:[
+      ["Spanish","سبانيش",400000,"latte-spanish"],
+      ["Vanilla","فانيلا",400000,"latte-vanilla"],
+      ["Caramel","كراميل",400000,"latte-caramel"],
+      ["Salted Caramel","كراميل مملّح",400000,"latte-salted-caramel"],
+      ["Toffee Nut","توفي نَت",400000,"latte-toffee-nut"],
+      ["Crème Brûlée","كريم بروليه",400000,"latte-creme-brulee"],
+      ["Hazelnut","بندق",400000,"latte-hazelnut"],
+      ["Honey","عسل",400000,"latte-honey"],
+      ["Cinnamon Rolls","سينابون",400000,"latte-cinnamon-rolls"],
+      ["Pumpkin Spice","بهارات اليقطين",400000,"latte-pumpkin-spice"],
+      ["Mocha","موكا",400000,"latte-mocha"],
+      ["Chestnut","كستناء",400000,"latte-chestnut"]
+    ]
+  },
+  {
+    en:"Frappe", ar:"فرابيه",
+    items:[
+      ["Vanilla","فانيلا",450000,"frappe-vanilla"],
+      ["Caramel","كراميل",450000,"frappe-caramel"],
+      ["Salted Caramel","كراميل مملّح",450000,"frappe-salted-caramel"],
+      ["Crème Caramel","كريم كراميل",450000,"frappe-creme-caramel"],
+      ["Chocolate","شوكولاتة",450000,"frappe-chocolate"],
+      ["Pop Corn","بوب كورن",450000,"frappe-popcorn"],
+      ["Cinnamon","قرفة",450000,"frappe-cinnamon"],
+      ["Toffee Nut","توفي نَت",450000,"frappe-toffee-nut"],
+      ["Dark Mocha","دارك موكا",450000,"frappe-dark-mocha"],
+      ["White Mocha","وايت موكا",450000,"frappe-white-mocha"],
+      ["Caramel Mocha","كراميل موكا",450000,"frappe-caramel-mocha"]
+    ]
+  },
+  {
+    en:"Milkshake", ar:"ميلك شيك",
+    items:[
+      ["Ikigai Shake","إيكيغاي شيك",450000,"milkshake-ikigai"],
+      ["Vanilla Cream","كريمة الفانيلا",450000,"milkshake-vanilla"],
+      ["Strawberry Cream","كريمة الفراولة",450000,"milkshake-strawberry"],
+      ["Orea Shake","أوريا شيك",450000,"milkshake-orea"],
+      ["Crunchy Lotus","لوتس كرنشي",450000,"milkshake-lotus"],
+      ["Pistachio Cream","كريمة الفستق",450000,"milkshake-pistachio"],
+      ["Crème Brûlée","كريم بروليه",450000,"milkshake-creme-brulee"],
+      ["Caramel Shake","كراميل شيك",450000,"milkshake-caramel"],
+      ["Double Chocolate","دبل شوكولاتة",450000,"milkshake-double-chocolate"]
+    ]
+  }
+];
+
+/* PRODUCT PHOTOS */
+
+const photoUrls = {
+  "espresso":"https://cafehikaya.com/api/images/1789587527796-espresso.png",
+  "americano":"https://cafehikaya.com/api/images/1789588564973-thumbnail_ZKrmb-Lgtlq-LwlvH.jpeg",
+  "tea":"https://cafehikaya.com/api/images/1789592213358-thumbnail_JfkEB-TWEIs-mXkJV.png",
+  "turkish-tea":"https://cafehikaya.com/api/images/1789591827749-thumbnail_GcVEL-PSQoU-tMGqG.jpeg",
+  "malaysian-tea":"https://cafehikaya.com/api/images/1789619501021-thumbnail_MDeCo-bGTkC-tDDpY.png",
+  "karak-tea":"https://cafehikaya.com/api/images/1789591937137-thumbnail_oeplW-tHxTF-DupIu.jpeg",
+  "iced-peach":"https://cafehikaya.com/api/images/1789667143036-thumbnail_FyWGv-zuWSI-NYRlF__1_.png",
+  "iced-passion":"https://cafehikaya.com/api/images/1789667220558-_7F583327-F0EE-479D-A064-82A98848B293_.png",
+  "smoothie-strawberry":"https://cafehikaya.com/api/images/1789665043945-thumbnail_HawbX-zWnjG-OMlfJ.png",
+  "smoothie-mango":"https://cafehikaya.com/api/images/1789664960244-thumbnail_rIMGD-yHllc-Duarp.png",
+  "smoothie-tropical":"https://cafehikaya.com/api/images/1789664984793-thumbnail_MGujC-GWeOH-fHZos.png",
+  "smoothie-mixed-berries":"https://cafehikaya.com/api/images/1789665018847-thumbnail_BYkkL-EvDII-JzaBe.png",
+  "matcha-original":"https://cafehikaya.com/api/images/1789592057754-thumbnail_WITvX-xThzD-bksGD.jpeg",
+  "matcha-strawberry":"https://cafehikaya.com/api/images/1789664633120-thumbnail_wsmvJ-ZElIV-oYTHs.png",
+  "matcha-rose":"https://cafehikaya.com/api/images/1789592102338-thumbnail_RnggL-HelFj-tZteC.jpeg",
+  "matcha-mango":"https://cafehikaya.com/api/images/1789654477499-thumbnail_ymTvM-AGBnu-hkDCK.png",
+  "hot-custard":"https://cafehikaya.com/api/images/1789591969042-thumbnail_ChDHz-ZdvlA-eJAys.jpeg",
+  "hot-chocolate":"https://cafehikaya.com/api/images/1789591883157-thumbnail_koBwi-UkYlJ-dHkyb.jpeg",
+  "hot-caramel":"https://cafehikaya.com/api/images/1789588718438-thumbnail_cbQeM-zEwnG-VzPLy.jpeg",
+  "hot-tiramisu":"https://cafehikaya.com/api/images/1789588804214-thumbnail_HtlDk-HetNw-NvHbo.jpeg",
+  "hot-lotus":"https://cafehikaya.com/api/images/1789588780039-thumbnail_tcJpU-ufFep-xezMP.jpeg",
+  "latte-spanish":"https://cafehikaya.com/api/images/1789591827749-thumbnail_GcVEL-PSQoU-tMGqG.jpeg",
+  "latte-vanilla":"https://cafehikaya.com/api/images/1789591969042-thumbnail_ChDHz-ZdvlA-eJAys.jpeg",
+  "latte-caramel":"https://cafehikaya.com/api/images/1789591937137-thumbnail_oeplW-tHxTF-DupIu.jpeg",
+  "latte-salted-caramel":"https://cafehikaya.com/api/images/1789588718438-thumbnail_cbQeM-zEwnG-VzPLy.jpeg",
+  "latte-toffee-nut":"https://cafehikaya.com/api/images/1789588780039-thumbnail_tcJpU-ufFep-xezMP.jpeg",
+  "latte-creme-brulee":"https://cafehikaya.com/api/images/1789588634834-thumbnail_aXjYF-npcrH-zRuNF.jpeg",
+  "latte-hazelnut":"https://cafehikaya.com/api/images/1789591985540-thumbnail_HCtve-qMwyE-JYkLT.jpeg",
+  "latte-honey":"https://cafehikaya.com/api/images/1789592102338-thumbnail_RnggL-HelFj-tZteC.jpeg",
+  "latte-cinnamon-rolls":"https://cafehikaya.com/api/images/1789592080882-thumbnail_qeqyQ-lqURn-eFtUp.jpeg",
+  "latte-pumpkin-spice":"https://cafehikaya.com/api/images/1789592213358-thumbnail_JfkEB-TWEIs-mXkJV.png",
+  "latte-mocha":"https://cafehikaya.com/api/images/1789591985540-thumbnail_HCtve-qMwyE-JYkLT.jpeg",
+  "latte-chestnut":"https://cafehikaya.com/api/images/1789591937137-thumbnail_oeplW-tHxTF-DupIu.jpeg",
+  "frappe-vanilla":"https://cafehikaya.com/api/images/1789663143492-thumbnail_TAHry-vWoIo-SbRFx.png",
+  "frappe-caramel":"https://cafehikaya.com/api/images/1789663213777-thumbnail_obeKe-tlsTn-NepdA.png",
+  "frappe-salted-caramel":"https://cafehikaya.com/api/images/1789663021464-thumbnail_FkAKW-liBCu-Ibvix.png",
+  "frappe-creme-caramel":"https://cafehikaya.com/api/images/1789662910609-thumbnail_GptqF-IEPJx-mbIGy.png",
+  "frappe-chocolate":"https://cafehikaya.com/api/images/1789662358678-thumbnail_ksvWX-iMlUI-kFqTR.png",
+  "frappe-popcorn":"https://cafehikaya.com/api/images/1789663088734-thumbnail_xGQho-IZKGg-vBvHy.png",
+  "frappe-cinnamon":"https://cafehikaya.com/api/images/1789663266905-thumbnail_JbbGI-AbtYr-rTIGk.png",
+  "frappe-toffee-nut":"https://cafehikaya.com/api/images/1789663359085-thumbnail_kUKec-Rejdi-Fsbgy.png",
+  "frappe-dark-mocha":"https://cafehikaya.com/api/images/1789661522796-thumbnail_oktTL-iWCvJ-wfhFk.png",
+  "frappe-white-mocha":"https://cafehikaya.com/api/images/1789663484674-thumbnail_DKbHV-jtqsV-YSLvK.png",
+  "frappe-caramel-mocha":"https://cafehikaya.com/api/images/1789663564365-thumbnail_VOmDY-sQHok-Cqhrf.png",
+  "milkshake-ikigai":"https://cafehikaya.com/api/images/1789663706791-thumbnail_hsCqw-bGtSA-fqaQk.png",
+  "milkshake-vanilla":"https://cafehikaya.com/api/images/1789663872264-thumbnail_RxVWN-oSDgl-dwxtk.png",
+  "milkshake-strawberry":"https://cafehikaya.com/api/images/1789664055033-thumbnail_kpeFg-AotNF-kFPmb.png",
+  "milkshake-orea":"https://cafehikaya.com/api/images/1789664292290-thumbnail_yyDyt-DkcGd-IeQeV.png",
+  "milkshake-lotus":"https://cafehikaya.com/api/images/1789664349427-thumbnail_ckvZF-RHrcW-BbGeD.png",
+  "milkshake-pistachio":"https://cafehikaya.com/api/images/1789664422261-thumbnail_GOHsr-qaDwW-EJPGC.png",
+  "milkshake-creme-brulee":"https://cafehikaya.com/api/images/1789664464435-thumbnail_RbCXp-YkSLF-Hengk.png",
+  "milkshake-caramel":"https://cafehikaya.com/api/images/1789664386989-thumbnail_cXVoV-GxaeA-HPsnC.png",
+  "milkshake-double-chocolate":"https://cafehikaya.com/api/images/1789665097212-thumbnail_hRVqP-UMFee-cuJHn.png"
+};
+
+let language = "en";
+let cart = [];
+let activeCategory = null;
+
+/* PRICE */
+
+function formatLBP(price) {
+  if (price === null || price === undefined) {
+    return language === "en" ? "Price unavailable" : "السعر غير محدد";
+  }
+
+  return price.toLocaleString("en-US") + " L.L";
+}
+
+/* RENDER MENU */
+
+function renderMenu() {
+  const container = document.getElementById("menuContainer");
+  container.innerHTML = "";
+
+  const tabs = document.createElement("div");
+  tabs.className = "category-buttons";
+
+  menu.forEach((category,index) => {
+    const tab = document.createElement("button");
+
+    tab.className = "category-button" +
+      (activeCategory === index ? " active" : "");
+
+    tab.textContent = category[language];
+
+    tab.addEventListener("click",() => {
+      activeCategory = activeCategory === index ? null : index;
+      renderMenu();
+    });
+
+    tabs.appendChild(tab);
+  });
+
+  container.appendChild(tabs);
+
+  if (activeCategory === null) {
+    const hint = document.createElement("p");
+
+    hint.className = "category-hint";
+    hint.textContent = language === "en"
+      ? "Tap a category to see its items."
+      : "اكبسي على قسم لتشوفي أصنافه.";
+
+    container.appendChild(hint);
+    return;
+  }
+
+  const grid = document.createElement("div");
+  grid.className = "menu-items";
+
+  menu[activeCategory].items.forEach(item => {
+    const [nameEn,nameAr,price,id] = item;
+
+    const card = document.createElement("article");
+
+    /* REVEAL ANIMATION FOR MENU CARDS */
+    card.className = "menu-card reveal";
+
+    const image = document.createElement("img");
+    image.src = photoUrls[id] || "";
+    image.alt = nameEn;
+    image.loading = "lazy";
+
+    image.onerror = function() {
+      this.onerror = null;
+      this.src = "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=85";
+    };
+
+    const content = document.createElement("div");
+    content.className = "menu-card-content";
+
+    const title = document.createElement("h4");
+    title.textContent = language === "en" ? nameEn : nameAr;
+
+    const priceElement = document.createElement("div");
+    priceElement.className = "menu-price";
+    priceElement.textContent = formatLBP(price);
+
+    const button = document.createElement("button");
+    button.className = "add-button";
+    button.textContent = language === "en" ? "Add +" : "أضيفي +";
+    button.disabled = price === null;
+
+    /* ADD TO CART WITH ANIMATION */
+
+    button.addEventListener("click",() => {
+      addToCart(id,nameEn,nameAr,price);
+
+      button.classList.add("added");
+      button.textContent = language === "en" ? "✓ Added!" : "✓ انضاف!";
+
+      const count = document.getElementById("cartCount");
+
+      count.classList.remove("bump");
+      void count.offsetWidth;
+      count.classList.add("bump");
+
+      setTimeout(() => {
+        button.classList.remove("added");
+        button.textContent = language === "en" ? "Add +" : "أضيفي +";
+      },1000);
+    });
+
+    content.append(title,priceElement,button);
+    card.append(image,content);
+    grid.appendChild(card);
+  });
+
+  container.appendChild(grid);
+
+  /* OBSERVE NEWLY CREATED MENU CARDS */
+  observeReveals();
+}
+
+/* CART FUNCTIONS */
+
+function addToCart(id,nameEn,nameAr,price) {
+  if (price === null) return;
+
+  const existing = cart.find(item => item.id === id);
+
+  if (existing) {
+    existing.quantity++;
+  } else {
+    cart.push({
+      id,
+      nameEn,
+      nameAr,
+      price,
+      quantity:1
+    });
+  }
+
+  renderCart();
+}
+
+function changeQuantity(id,amount) {
+  const item = cart.find(product => product.id === id);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(product => product.id !== id);
+  }
+
+  renderCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(item => item.id !== id);
+  renderCart();
+}
+
+/* RENDER CART */
+
+function renderCart() {
+  const container = document.getElementById("cartItems");
+
+  const count = cart.reduce(
+    (sum,item) => sum + item.quantity,0
+  );
+
+  document.getElementById("cartCount").textContent = count;
+
+  if (cart.length === 0) {
+    container.innerHTML = "";
+
+    const empty = document.createElement("p");
+    empty.textContent = language === "en"
+      ? "Your cart is empty."
+      : "السلة فارغة حالياً.";
+
+    container.appendChild(empty);
+    document.getElementById("cartTotal").textContent = "0 L.L";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  cart.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    const name = document.createElement("span");
+    name.className = "cart-item-name";
+
+    const displayName = language === "en"
+      ? item.nameEn
+      : item.nameAr;
+
+    name.textContent =
+      `${displayName} — ${formatLBP(item.price * item.quantity)}`;
+
+    const controls = document.createElement("div");
+    controls.className = "cart-controls";
+
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.setAttribute("aria-label",
+      language === "en" ? "Decrease quantity" : "تقليل الكمية");
+    minus.addEventListener("click",() => changeQuantity(item.id,-1));
+
+    const quantity = document.createElement("span");
+    quantity.textContent = item.quantity;
+
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.setAttribute("aria-label",
+      language === "en" ? "Increase quantity" : "زيادة الكمية");
+    plus.addEventListener("click",() => changeQuantity(item.id,1));
+
+    const remove = document.createElement("button");
+    remove.className = "cart-remove";
+    remove.textContent = language === "en" ? "Remove" : "حذف";
+    remove.addEventListener("click",() => removeItem(item.id));
+
+    controls.append(minus,quantity,plus,remove);
+    row.append(name,controls);
+    container.appendChild(row);
+  });
+
+  const total = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,0
+  );
+
+  document.getElementById("cartTotal").textContent = formatLBP(total);
+}
+
+/* WHATSAPP ORDER */
+
+function sendOrder() {
+  const notice = document.getElementById("cartNotice");
+  const customerName = document.getElementById("customerName").value.trim();
+  const notes = document.getElementById("orderNotes").value.trim();
+
+  if (cart.length === 0) {
+    notice.textContent = language === "en"
+      ? "Please add items to your cart first."
+      : "أضيفي أصناف للسلة أولاً.";
+    return;
+  }
+
+  if (!customerName) {
+    notice.textContent = language === "en"
+      ? "Please enter your name first."
+      : "من فضلك اكتبي اسمك أولاً.";
+
+    document.getElementById("customerName").focus();
+    return;
+  }
+
+  const total = cart.reduce(
+    (sum,item) => sum + item.price * item.quantity,0
+  );
+
+  let message = language === "en"
+    ? `Hello IKIGAI! My name is ${customerName}.\nI would like to place this order:\n\n`
+    : `مرحباً IKIGAI! اسمي ${customerName}.\nبدي اطلب الأصناف التالية:\n\n`;
+
+  cart.forEach(item => {
+    const itemName = language === "en"
+      ? item.nameEn
+      : item.nameAr;
+
+    message += `${itemName} x ${item.quantity} = ${formatLBP(item.price * item.quantity)}\n`;
+  });
+
+  message += `\n${language === "en" ? "Total: " : "المجموع: "}${formatLBP(total)}`;
+
+  if (notes) {
+    message += `\n\n${language === "en" ? "Notes: " : "ملاحظات: "}${notes}`;
+  }
+
+  const phoneNumber = "96176837535";
+  const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(url,"_blank");
+  notice.textContent = "";
+}
+
+/* LANGUAGE */
+
+function toggleLanguage() {
+  language = language === "en" ? "ar" : "en";
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-en][data-ar]").forEach(element => {
+    element.textContent = element.getAttribute(`data-${language}`);
+  });
+
+  document.querySelectorAll("[data-en-placeholder][data-ar-placeholder]")
+    .forEach(element => {
+      element.placeholder =
+        element.getAttribute(`data-${language}-placeholder`);
+    });
+
+  document.getElementById("languageButton").textContent =
+    language === "en" ? "العربية" : "English";
+
+  renderMenu();
+  renderCart();
+
+  document.getElementById("cartNotice").textContent = "";
+}
+
+/* FLOATING DECORATIONS */
+
+function createFloatingDecorations() {
+  if (window.innerWidth <= 760) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const symbols = ["☕","🧋"];
+
+  for (let i=0;i<5;i++) {
+    const decoration = document.createElement("div");
+
+    decoration.className = "floating-decoration";
+    decoration.textContent = symbols[i % symbols.length];
+    decoration.style.left = Math.random()*100 + "vw";
+    decoration.style.fontSize = "16px";
+    decoration.style.animationDuration = "18s";
+    decoration.style.animationDelay = (i*3) + "s";
+
+    document.body.appendChild(decoration);
+  }
+}
+
+/* SCROLL REVEAL */
+
+function observeReveals() {
+  const elements = document.querySelectorAll(".reveal:not(.visible)");
+
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach(element => element.classList.add("visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12});
+
+  elements.forEach(element => observer.observe(element));
+}
+
+/* COFFEE LOADER */
+
+function hideCoffeeLoader() {
+  const loader = document.getElementById("coffee-loader");
+
+  if (loader) {
+    loader.classList.add("hide");
+  }
+}
+
+window.addEventListener("load",() => {
+  setTimeout(hideCoffeeLoader,1200);
+});
+
+/* FALLBACK: HIDE LOADER IF PAGE LOAD TAKES TOO LONG */
+
+setTimeout(hideCoffeeLoader,4000);
+
+/* START WEBSITE */
+
+renderMenu();
+renderCart();
+createFloatingDecorations();
+observeReveals();
+
+/* START FROM HOME AFTER REFRESH */
+
+if (window.location.hash) {
+  history.replaceState(null,"",
+    window.location.pathname + window.location.search);
+}
+
+window.addEventListener("load",() => {
+  window.scrollTo(0,0);
+});
+</script>
+
+</body>
+</html>
